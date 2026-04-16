@@ -2,34 +2,37 @@ import http from "../http-common";
 
 class TodoDataService {
 
-  create(data) {
-    return http.post("/", data);
+  getAuthHeader(token) {
+    return {
+      headers: {
+        Authorization: "Bearer " + token,
+      },
+    };
   }
 
-  get(data) {
-    return http.get("/", data);
+  create(data, token) {
+    return http.post("/", data, this.getAuthHeader(token));
   }
 
-    getById(id) {
-    return http.get(`/${id}`);
+  get(token) {
+    return http.get("/", this.getAuthHeader(token));
   }
 
-
-  findByTitle(title){
-    return http.get(`/?title=${title}`);
+  getById(id, token) {
+    return http.get(`/${id}`, this.getAuthHeader(token));
   }
 
-  deleteAll() {
-    return http.delete("/");
+  findByTitle(title, token) {
+    return http.get(`/?title=${title}`, this.getAuthHeader(token));
   }
 
-delete(id) {
-  return http.delete(`/${id}`);
-}
+  delete(id, token) {
+    return http.delete(`/${id}`, this.getAuthHeader(token));
+  }
 
-update(id, data) {
-  return http.put(`/${id}`, data);
-}
+  update(id, data, token) {
+    return http.put(`/${id}`, data, this.getAuthHeader(token));
+  }
 
 }
 

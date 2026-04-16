@@ -1,0 +1,25 @@
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.card {
+  border-radius: 15px;
+}
+
+h3 {
+  font-weight: bold;
+  color: #333;
+}
+
+.btn-primary {
+  background: #667eea;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #5a67d8;
+}
+
+input.form-control {
+  border-radius: 10px;
+}
