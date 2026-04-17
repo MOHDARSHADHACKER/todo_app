@@ -43,7 +43,7 @@ function Register() {
 
     try {
       const resp = await axios.post(
-        "http://localhost:4000/api/auth/register",
+        `{process.env.BACKEND_URL}/api/auth/register`,
         { name, email, password }
       );
 
