@@ -8,7 +8,6 @@ function Login() {
 
   const [errors, setErrors] = useState({});
 
-  // ✅ Validation function
   const validate = () => {
     let err = {};
 
@@ -31,14 +30,16 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    // ✅ validation check
     if (!validate()) return;
 
-    try {
-      const res = await axios.post(`${process.env.BACKEND_URL}/api/auth/login`, {
-        email,
-        password,
-      });
+   try {
+const res = await axios.post(
+  `${process.env.REACT_APP_BACKEND_URL}/api/auth/login`,
+  {
+    email,
+    password,
+  }
+);
 
       localStorage.setItem("token", res.data.token);
       window.location.href = "/dashboard";

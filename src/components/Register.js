@@ -42,10 +42,10 @@ function Register() {
     if (!validate()) return;
 
     try {
-      const resp = await axios.post(
-        `{process.env.BACKEND_URL}/api/auth/register`,
-        { name, email, password }
-      );
+     const resp = await axios.post(
+  `${process.env.REACT_APP_BACKEND_URL}/api/auth/register`,
+  { name, email, password }
+);
 
       alert(resp?.data?.message);
 
