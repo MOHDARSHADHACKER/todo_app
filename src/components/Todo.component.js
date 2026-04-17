@@ -32,7 +32,7 @@ class Todo extends Component {
         const title = e.target.value;
 
         this.setState(function (prevState) {
-            // console.log('previous::::', ...prevState.currentTodo);
+           
             return {
                 currentTodo: {
                     ...prevState.currentTodo,

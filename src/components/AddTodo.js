@@ -4,6 +4,7 @@ import TodoDataService from "../services/todo.service";
 export default class AddTodo extends Component {
   constructor(props) {
     super(props);
+
     this.onChangeTitle = this.onChangeTitle.bind(this);
     this.onChangeDescription = this.onChangeDescription.bind(this);
     this.saveTodo = this.saveTodo.bind(this);
@@ -15,6 +16,7 @@ export default class AddTodo extends Component {
       description: "",
       completed: false,
       submitted: false,
+      errors: {}, 
     };
   }
 
@@ -30,7 +32,26 @@ export default class AddTodo extends Component {
     });
   }
 
+  validate() {
+    let err = {};
+
+    if (!this.state.title.trim()) {
+      err.title = "Title is required";
+    } else if (this.state.title.length < 3) {
+      err.title = "Minimum 3 characters";
+    }
+
+    if (!this.state.description.trim()) {
+      err.description = "Description is required";
+    }
+
+    this.setState({ errors: err });
+    return Object.keys(err).length === 0;
+  }
+
   saveTodo() {
+    if (!this.validate()) return; 
+
     const token = localStorage.getItem("token");
 
     const data = {
@@ -47,6 +68,7 @@ export default class AddTodo extends Component {
           description: response.data.description,
           completed: response.data.completed,
           submitted: true,
+          errors: {}, // reset errors
         });
       })
       .catch((e) => {
@@ -61,50 +83,63 @@ export default class AddTodo extends Component {
       description: "",
       completed: false,
       submitted: false,
+      errors: {},
     });
   }
 
   render() {
     return (
-      <div className="submit-form">
-        {this.state.submitted ? (
-          <div>
-            <h4>Task added successfully!</h4>
-            <button className="btn btn-success" onClick={this.newTodo}>
-              Add Another
-            </button>
-          </div>
-        ) : (
-          <div>
-            <div className="form-group">
-              <label htmlFor="title">Title</label>
-              <input
-                type="text"
-                className="form-control"
-                id="title"
-                required
-                value={this.state.title}
-                onChange={this.onChangeTitle}
-              />
+      <div className="d-flex justify-content-center mt-5">
+        <div className="card p-4 shadow" style={{ width: "400px" }}>
+          
+          {this.state.submitted ? (
+            <div className="text-center">
+              <h4>Task added successfully!</h4>
+              <button className="btn btn-success mt-3" onClick={this.newTodo}>
+                Add Another
+              </button>
             </div>
+          ) : (
+            <div>
+              <h4 className="text-center mb-3">Add Todo</h4>
 
-            <div className="form-group mt-3">
-              <label htmlFor="description">Description</label>
-              <input
-                type="text"
-                className="form-control"
-                id="description"
-                required
-                value={this.state.description}
-                onChange={this.onChangeDescription}
-              />
+              {/* Title */}
+              <div className="form-group">
+                <label>Title</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={this.state.title}
+                  onChange={this.onChangeTitle}
+                />
+                <small className="text-danger">
+                  {this.state.errors.title}
+                </small>
+              </div>
+
+              {/* Description */}
+              <div className="form-group mt-3">
+                <label>Description</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={this.state.description}
+                  onChange={this.onChangeDescription}
+                />
+                <small className="text-danger">
+                  {this.state.errors.description}
+                </small>
+              </div>
+
+              <button
+                onClick={this.saveTodo}
+                className="btn btn-primary w-100 mt-3"
+              >
+                Submit
+              </button>
             </div>
-
-            <button onClick={this.saveTodo} className="btn btn-success mt-3">
-              Submit
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     );
   }

@@ -11,6 +11,7 @@ export default class TodosList extends Component {
     this.setActiveTodo = this.setActiveTodo.bind(this);
     this.refreshList = this.refreshList.bind(this);
     this.markComplete = this.markComplete.bind(this);
+    this.deleteTodo = this.deleteTodo.bind(this); 
 
     this.state = {
       todos: [],
@@ -81,6 +82,18 @@ export default class TodosList extends Component {
       .catch((e) => console.log(e));
   }
 
+  deleteTodo(id) {
+    const token = localStorage.getItem("token");
+
+    if (window.confirm("Are you sure you want to delete this task?")) {
+      TodoDataService.delete(id, token)
+        .then(() => {
+          this.refreshList();
+        })
+        .catch((e) => console.log(e));
+    }
+  }
+
   render() {
     const { todos, searchTitle, currentIndex, currentTodo } = this.state;
 
@@ -97,7 +110,7 @@ export default class TodosList extends Component {
             />
             <div className="input-group-append">
               <button
-               className="btn btn-primary"
+                className="btn btn-primary"
                 type="button"
                 onClick={this.searchTitle}
               >
@@ -157,6 +170,14 @@ export default class TodosList extends Component {
                 onClick={() => this.markComplete(currentTodo._id)}
               >
                 Mark as Complete
+              </button>
+
+              
+              <button
+                className="btn btn-danger mt-2 ms-2"
+                onClick={() => this.deleteTodo(currentTodo._id)}
+              >
+                Delete
               </button>
             </div>
           ) : (

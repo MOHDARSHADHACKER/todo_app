@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom"; // ✅ added
+import { useNavigate } from "react-router-dom"; 
 
 function Register() {
-  const navigate = useNavigate(); // ✅ added
+  const navigate = useNavigate(); 
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -11,7 +11,6 @@ function Register() {
 
   const [errors, setErrors] = useState({});
 
-  // ✅ Validation
   const validate = () => {
     let err = {};
 
@@ -50,7 +49,6 @@ function Register() {
 
       alert(resp?.data?.message);
 
-      // ✅ redirect to login
       navigate("/");
 
     } catch (err) {

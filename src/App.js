@@ -4,9 +4,9 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
 import AddTodo from "./components/AddTodo";
-import Todo from "./components/Todo.component";
+import EditTodo from "./components/EditTodo"; 
 
-// NEW
+// Auth
 import Login from "./components/Login";
 import Register from "./components/Register";
 import Dashboard from "./components/Dashboard";
@@ -25,7 +25,6 @@ class App extends Component {
       <div>
         <div className="container mt-4">
           
-          {/* NAVBAR */}
           <nav className="navbar navbar-expand navbar-dark bg-dark px-3 rounded">
             
             <Link to="/" className="navbar-brand">
@@ -66,18 +65,17 @@ class App extends Component {
 
           <br />
 
-          {/* ROUTES */}
           <Routes>
-            {/* Auth Routes */}
+
             <Route path="/" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Dashboard */}
             <Route path="/dashboard" element={<Dashboard />} />
 
-            {/* Todo Routes */}
             <Route path="/add" element={<AddTodo />} />
-            <Route path="/todos/:id" element={<Todo />} />
+
+            <Route path="/todos/:id" element={<EditTodo />} />
+
           </Routes>
 
         </div>
