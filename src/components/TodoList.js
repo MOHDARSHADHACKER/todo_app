@@ -11,7 +11,7 @@ export default class TodosList extends Component {
     this.setActiveTodo = this.setActiveTodo.bind(this);
     this.refreshList = this.refreshList.bind(this);
     this.markComplete = this.markComplete.bind(this);
-    this.deleteTodo = this.deleteTodo.bind(this); 
+    this.deleteTodo = this.deleteTodo.bind(this);
 
     this.state = {
       todos: [],
@@ -36,10 +36,15 @@ export default class TodosList extends Component {
 
     TodoDataService.get(token)
       .then((response) => {
-        this.setState({ todos: response.data });
+        console.log("DATA:", response.data); // debug
+
+        this.setState({
+          todos: Array.isArray(response.data) ? response.data : [], // ✅ FIX
+        });
       })
       .catch((e) => {
         console.log(e);
+        this.setState({ todos: [] }); // safety
       });
   }
 
@@ -64,7 +69,7 @@ export default class TodosList extends Component {
     TodoDataService.findByTitle(this.state.searchTitle, token)
       .then((response) => {
         this.setState({
-          todos: response.data,
+          todos: Array.isArray(response.data) ? response.data : [], // ✅ FIX
         });
       })
       .catch((e) => {
@@ -124,7 +129,7 @@ export default class TodosList extends Component {
           <h4>Todos List</h4>
 
           <ul className="list-group">
-            {todos &&
+            {Array.isArray(todos) &&
               todos.map((todo, index) => (
                 <li
                   className={
@@ -172,7 +177,6 @@ export default class TodosList extends Component {
                 Mark as Complete
               </button>
 
-              
               <button
                 className="btn btn-danger mt-2 ms-2"
                 onClick={() => this.deleteTodo(currentTodo._id)}
